@@ -10,11 +10,11 @@
 
 ### Customization
 
-Put your prependings in `~/.bashrc.prepend` and your overrides in `~/.bashrc.overrides`.
+If it exists, `~/.bashrc.prepend` will be sourced before and `~/.bashrc.overrides` will be sourced after.
 
 ### Installation
 
-Original `~/.bashrc` and `~/.bashrc.d` (if any) will be deleted. git is required.
+Existing `~/.bashrc` and `~/.bashrc.d` will be deleted. `git` is required.
 
 ```
 rm -rf ~/.bashrc ~/.bashrc.d
@@ -27,16 +27,9 @@ ln -sf "$HOME/.bashrc.d/bashrc.d/bashrc" "$HOME/.bashrc"
 ### Update
 
 ```
-(
-    cd ~/.bashrc.d
-    git reset --hard
-    git pull --rebase
-    git clean -fd
-)
-```
-or
-```
 source ~/.bashrc
 update_bashrc
 ```
+
+`source ~/.bashrc` to make it take effect in current shell.
 
