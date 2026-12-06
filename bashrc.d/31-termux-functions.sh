@@ -27,6 +27,7 @@ clean_disk() {
   DEBIAN_FRONTEND=noninteractive apt autoremove -y -o Dpkg::Options::="--force-confdef" -o Dpkg::Options::="--force-confnew" -o Dpkg::Options::="--force-overwrite"
   apt clean
   apt autoclean
+  uv cache clean
   proot-distro clear-cache || true
 }
 

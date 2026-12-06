@@ -14,6 +14,7 @@ clean_disk() {
   flatpak uninstall --unused -y || true
   echo y | brew autoremove
   brew cleanup
+  uv cache clean
   conda clean --index-cache -y
   local cleaners=(
     "android_studio.gradle_cache"

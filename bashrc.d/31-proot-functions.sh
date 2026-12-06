@@ -11,6 +11,7 @@ clean_disk() {
   apt autoclean
   echo y | brew autoremove
   brew cleanup
+  uv cache clean
   conda clean --index-cache -y
   local cleaners=(
     "bash.history"
