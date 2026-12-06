@@ -3731,6 +3731,11 @@ okl() {
   okular ${1:-*.pdf} "${@:2}"
 }
 
+OKL() {
+  # shellcheck disable=2086
+  okular ${1:-*.PDF} "${@:2}"
+}
+
 cdl() {
   # shellcheck disable=2164
   cd "$1"
