@@ -3821,6 +3821,14 @@ ngs() {
   fi
 }
 
+ngsb() {
+  if [ "$#" -eq 0 ]; then
+    ngspice -b ./*.cir
+  else
+    ngspice -b "$@"
+  fi
+}
+
 rgr() {
   ranger "$@"
 }
