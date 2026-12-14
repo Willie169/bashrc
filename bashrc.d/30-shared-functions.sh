@@ -3813,6 +3813,14 @@ nhtml() {
   nvim ./*.html "$@"
 }
 
+ngs() {
+  if [ "$#" -eq 0 ]; then
+    ngspice ./*.cir
+  else
+    ngspice "$@"
+  fi
+}
+
 rgr() {
   ranger "$@"
 }
@@ -3838,28 +3846,40 @@ pdftxt() {
   pdftotext "$@"
 }
 
+pspdf() {
+  local args=("$1" "$(echo "$1" | remove_extension)".pdf)
+  shift
+  ps2pdf "${args[@]}" "$@"
+}
+
 pdfpng() {
   local args=("$1" "$(echo "$1" | remove_extension)")
-  if [ "$#" -ge 3 ]; then
-    args+=(-f "$2" -l "$3")
+  shift
+  if [ "$#" -ge 2 ]; then
+    args+=(-f "$1" -l "$2")
+    shift 2
   fi
-  pdftoppm -png "${args[@]}"
+  pdftoppm -png "${args[@]}" "$@"
 }
 
 pdfjpg() {
   local args=("$1" "$(echo "$1" | remove_extension)")
-  if [ "$#" -ge 3 ]; then
-    args+=(-f "$2" -l "$3")
+  shift
+  if [ "$#" -ge 2 ]; then
+    args+=(-f "$1" -l "$2")
+    shift 2
   fi
-  pdftoppm -jpeg "${args[@]}"
+  pdftoppm -jpeg "${args[@]}" "$@"
 }
 
 pdfsep() {
   local args=("$1" "$(echo "$1" | remove_extension)_%d.pdf")
-  if [ "$#" -ge 3 ]; then
-    args+=(-f "$2" -l "$3")
+  shift
+  if [ "$#" -ge 2 ]; then
+    args+=(-f "$1" -l "$2")
+    shift 2
   fi
-  pdfseparate "${args[@]}"
+  pdfseparate "${args[@]}" "$@"
 }
 
 pdfsub() {
