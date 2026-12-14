@@ -3842,6 +3842,40 @@ ppip() {
   python -m pip "$@"
 }
 
+iter_count() {
+  if ! [[ "$1" =~ ^[0-9]+$ ]]; then
+    echo "Error: '$1' is not a valid non-negative integer" >&2
+    return 1
+  fi
+  local n="$1"
+  shift
+  if [ $# -lt "$n" ]; then
+    echo "Error: expected $n args after the count, but only got $#" >&2
+    return 1
+  fi
+  local arg=()
+  for ((i = 0; i < n; i++)); do
+    arg+=("$1")
+    shift
+  done
+  local re
+  for re in "$@"; do
+    "${arg[@]}" "$re"
+  done
+}
+
+iter() {
+  iter_count 1 "$@"
+}
+
+iter2() {
+  iter_count 2 "$@"
+}
+
+iter3() {
+  iter_count 3 "$@"
+}
+
 pdftxt() {
   pdftotext "$@"
 }
