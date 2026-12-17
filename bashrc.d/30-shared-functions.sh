@@ -3761,6 +3761,10 @@ qc() {
   qalc "$@"
 }
 
+nglb() {
+  nvim ./* "$@"
+}
+
 ntxt() {
   nvim ./*.txt "$@"
 }
