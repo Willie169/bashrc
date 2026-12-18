@@ -126,9 +126,9 @@ update_tools() {
     unzip bnkextr-linux-glibc-x86_64.zip
     rm bnkextr-linux-glibc-x86_64.zip*
     mv bnkextr ~/.local/bin/
-    gh_release -w --wget_option '--tries=100 --retry-connrefused --waitretry=5' rustdesk/rustdesk 'rustdesk-unattended-wayland-*-x86_64.deb'
-    sudo DEBIAN_FRONTEND=noninteractive apt install ./rustdesk-unattended-wayland-*-x86_64.deb -y -o Dpkg::Options::="--force-confnew" -o Dpkg::Options::="--force-overwrite"
-    rm rustdesk-unattended-wayland-*-x86_64.deb*
+    gh_release -w --wget_option '--tries=100 --retry-connrefused --waitretry=5' rustdesk/rustdesk 'rustdesk-*-x86_64.deb'
+    sudo DEBIAN_FRONTEND=noninteractive apt install ./rustdesk-*-x86_64.deb -y -o Dpkg::Options::="--force-confnew" -o Dpkg::Options::="--force-overwrite"
+    rm rustdesk-*-x86_64.deb*
     rm -f ~/.local/bin/adb
     rm -f ~/.local/bin/scrcpy
     gh_release -w --wget_option '--tries=100 --retry-connrefused --waitretry=5' Willie169/scrcpy-6007-workaround 'scrcpy-linux-x86_64-*.tar.gz'
