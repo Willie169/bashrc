@@ -2,6 +2,7 @@
 
 if [[ "$HOME" == '/data/data/com.termux/files/home' ]] || [[ "${PREFIX:-}" == '/data/data/com.termux/files/usr' ]]; then
   export IS_TERMUX=1
+  export UV_LINK_MODE=copy
   export TMPDIR="$PREFIX/tmp"
   export USR_DIR="$PREFIX"
   export ETC_DIR="$PREFIX/etc"
