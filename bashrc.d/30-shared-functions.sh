@@ -3777,6 +3777,10 @@ ntex() {
   nvim ./*.tex "$@"
 }
 
+nsty() {
+  nvim ./*.sty "$@"
+}
+
 ncir() {
   nvim ./*.cir "$@"
 }
