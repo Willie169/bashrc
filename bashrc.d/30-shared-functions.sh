@@ -3659,8 +3659,48 @@ csp() {
   [ -n "$1" ] && cd $1
 }
 
+rand_int() {
+  local range count a b size limit bytes hex n
+  local -a result
+  while [ $# -gt 0 ]; do
+    case "$1" in
+      -i)
+        range=$2
+        [[ $range =~ ^(-?[0-9]+)-(-?[0-9]+)$ ]] || return 2
+        a=${BASH_REMATCH[1]}
+        b=${BASH_REMATCH[2]}
+        shift 2
+        ;;
+      -n)
+        count=$2
+        [[ $count =~ ^[0-9]+$ ]] || return 2
+        shift 2
+        ;;
+      *)
+        return 2
+        ;;
+    esac
+  done
+  ((a <= b && count >= 0)) || return 2
+  size=$((b - a + 1))
+  bytes=1
+  while ((size > 256 ** bytes)); do
+    ((bytes++))
+  done
+  limit=$(((256 ** bytes / size) * size))
+  for ((i = 0; i < count; i++)); do
+    while :; do
+      hex=$(openssl rand -hex "$bytes") || return 1
+      n=$((16#$hex))
+      ((n < limit)) && break
+    done
+    result[i]=$((a + n % size))
+  done
+  printf '%s\n' "${result[@]}"
+}
+
 dicepass() {
-  local n="$1"
+  local n="${1:-100}"
   local sep="${2:--}"
   local url="https://www.eff.org/files/2016/07/18/eff_large_wordlist.txt"
   local file="$HOME/.eff_large_wordlist.txt"
@@ -3669,7 +3709,7 @@ dicepass() {
   local passphrase=''
   while true; do
     local word
-    word="$(awk -v k="$(shuf -i 1-6 -n 5 | tr -d '\n')" '$1 == k { print $2; exit }' "$file")"
+    word="$(awk -v k="$(rand_int -i 1-6 -n 5 | tr -d '\n')" '$1 == k { print $2; exit }' "$file")"
     ((${#passphrase} + ${#word} + ${#sep} > n)) && break
     [[ -n "$passphrase" ]] && passphrase+="$sep" || true
     passphrase+="$word"
