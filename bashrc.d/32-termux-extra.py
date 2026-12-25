@@ -386,7 +386,14 @@ cpiaAgB() {
     F = [" --no-audio", ""]
     eG = ["", " --new-display"]
     G = [[""], ["n", "s", "l"]]
-    H = [[""], ["", " --start-app", " --start-app $(cmd shortcut get-default-launcher | head -n1 | cut -d'{' -f 2 | cut -d'}' -f 1)"]]
+    H = [
+        [""],
+        [
+            "",
+            " --start-app",
+            " --start-app \"$(adb shell cmd shortcut get-default-launcher | head -n1 | cut -d'{' -f 2 | cut -d'}' -f 1)\"",
+        ],
+    ]
 
     for eg in lr(eG):
         for a in lr(A):

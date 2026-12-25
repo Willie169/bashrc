@@ -423,7 +423,7 @@ gh_release codeberg.org/Codeberg/pages-server '"'"'codeberg-pages-server-*-debia
     return 1
   fi
 
-  if ! echo "$repo" | grep -Eq '^[a-zA-Z0-9_.-]+/[a-zA-Z0-9_.-]+$'; then
+  if ! grep -Eq '^[a-zA-Z0-9_.-]+/[a-zA-Z0-9_.-]+$' <<<"$repo"; then
     echo "Error: invalid repo format. Expect user/repo or URL" >&2
     echo "$msg" >&2
     return 1
