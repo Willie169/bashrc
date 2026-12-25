@@ -813,7 +813,7 @@ gahc() {
 
 gahcd() {
   gah
-  gcmd
+  gcd
 }
 
 gahcp() {
@@ -824,7 +824,7 @@ gahcp() {
 
 gahcdp() {
   gah
-  gcmd
+  gcd
   git push
 }
 
