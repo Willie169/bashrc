@@ -4559,7 +4559,7 @@ scnnns() {
 
 scnnnl() {
   unset GALLIUM_DRIVER
-  scrcpy --video-codec=h265 --fullscreen --no-audio --new-display --start-app app.lawnchair "$@"
+  scrcpy --video-codec=h265 --fullscreen --no-audio --new-display --start-app $(cmd shortcut get-default-launcher | head -n1 | cut -d'{' -f 2 | cut -d'}' -f 1) "$@"
 }
 
 scnnan() {
@@ -4574,7 +4574,7 @@ scnnas() {
 
 scnnal() {
   unset GALLIUM_DRIVER
-  scrcpy --video-codec=h265 --fullscreen --new-display --start-app app.lawnchair "$@"
+  scrcpy --video-codec=h265 --fullscreen --new-display --start-app $(cmd shortcut get-default-launcher | head -n1 | cut -d'{' -f 2 | cut -d'}' -f 1) "$@"
 }
 
 scnann() {
@@ -4592,7 +4592,7 @@ scnans() {
 scnanl() {
   adb connect localhost:5555
   unset GALLIUM_DRIVER
-  scrcpy -s localhost:5555 --video-codec=h265 --fullscreen --no-audio --new-display --start-app app.lawnchair "$@"
+  scrcpy -s localhost:5555 --video-codec=h265 --fullscreen --no-audio --new-display --start-app $(cmd shortcut get-default-launcher | head -n1 | cut -d'{' -f 2 | cut -d'}' -f 1) "$@"
 }
 
 scnaan() {
@@ -4610,7 +4610,7 @@ scnaas() {
 scnaal() {
   adb connect localhost:5555
   unset GALLIUM_DRIVER
-  scrcpy -s localhost:5555 --video-codec=h265 --fullscreen --new-display --start-app app.lawnchair "$@"
+  scrcpy -s localhost:5555 --video-codec=h265 --fullscreen --new-display --start-app $(cmd shortcut get-default-launcher | head -n1 | cut -d'{' -f 2 | cut -d'}' -f 1) "$@"
 }
 
 scdnnn() {
@@ -4628,7 +4628,7 @@ scdnns() {
 scdnnl() {
   export DISPLAY="$1"
   unset GALLIUM_DRIVER
-  scrcpy --video-codec=h265 --fullscreen --no-audio --new-display --start-app app.lawnchair "$@"
+  scrcpy --video-codec=h265 --fullscreen --no-audio --new-display --start-app $(cmd shortcut get-default-launcher | head -n1 | cut -d'{' -f 2 | cut -d'}' -f 1) "$@"
 }
 
 scdnan() {
@@ -4646,7 +4646,7 @@ scdnas() {
 scdnal() {
   export DISPLAY="$1"
   unset GALLIUM_DRIVER
-  scrcpy --video-codec=h265 --fullscreen --new-display --start-app app.lawnchair "$@"
+  scrcpy --video-codec=h265 --fullscreen --new-display --start-app $(cmd shortcut get-default-launcher | head -n1 | cut -d'{' -f 2 | cut -d'}' -f 1) "$@"
 }
 
 scdann() {
@@ -4667,7 +4667,7 @@ scdanl() {
   export DISPLAY="$1"
   adb connect localhost:5555
   unset GALLIUM_DRIVER
-  scrcpy -s localhost:5555 --video-codec=h265 --fullscreen --no-audio --new-display --start-app app.lawnchair "$@"
+  scrcpy -s localhost:5555 --video-codec=h265 --fullscreen --no-audio --new-display --start-app $(cmd shortcut get-default-launcher | head -n1 | cut -d'{' -f 2 | cut -d'}' -f 1) "$@"
 }
 
 scdaan() {
@@ -4688,7 +4688,7 @@ scdaal() {
   export DISPLAY="$1"
   adb connect localhost:5555
   unset GALLIUM_DRIVER
-  scrcpy -s localhost:5555 --video-codec=h265 --fullscreen --new-display --start-app app.lawnchair "$@"
+  scrcpy -s localhost:5555 --video-codec=h265 --fullscreen --new-display --start-app $(cmd shortcut get-default-launcher | head -n1 | cut -d'{' -f 2 | cut -d'}' -f 1) "$@"
 }
 
 scznnn() {
@@ -4706,7 +4706,7 @@ scznns() {
 scznnl() {
   export DISPLAY=':0'
   unset GALLIUM_DRIVER
-  scrcpy --video-codec=h265 --fullscreen --no-audio --new-display --start-app app.lawnchair "$@"
+  scrcpy --video-codec=h265 --fullscreen --no-audio --new-display --start-app $(cmd shortcut get-default-launcher | head -n1 | cut -d'{' -f 2 | cut -d'}' -f 1) "$@"
 }
 
 scznan() {
@@ -4724,7 +4724,7 @@ scznas() {
 scznal() {
   export DISPLAY=':0'
   unset GALLIUM_DRIVER
-  scrcpy --video-codec=h265 --fullscreen --new-display --start-app app.lawnchair "$@"
+  scrcpy --video-codec=h265 --fullscreen --new-display --start-app $(cmd shortcut get-default-launcher | head -n1 | cut -d'{' -f 2 | cut -d'}' -f 1) "$@"
 }
 
 sczann() {
@@ -4745,7 +4745,7 @@ sczanl() {
   export DISPLAY=':0'
   adb connect localhost:5555
   unset GALLIUM_DRIVER
-  scrcpy -s localhost:5555 --video-codec=h265 --fullscreen --no-audio --new-display --start-app app.lawnchair "$@"
+  scrcpy -s localhost:5555 --video-codec=h265 --fullscreen --no-audio --new-display --start-app $(cmd shortcut get-default-launcher | head -n1 | cut -d'{' -f 2 | cut -d'}' -f 1) "$@"
 }
 
 sczaan() {
@@ -4766,7 +4766,7 @@ sczaal() {
   export DISPLAY=':0'
   adb connect localhost:5555
   unset GALLIUM_DRIVER
-  scrcpy -s localhost:5555 --video-codec=h265 --fullscreen --new-display --start-app app.lawnchair "$@"
+  scrcpy -s localhost:5555 --video-codec=h265 --fullscreen --new-display --start-app $(cmd shortcut get-default-launcher | head -n1 | cut -d'{' -f 2 | cut -d'}' -f 1) "$@"
 }
 
 scfnnn() {
@@ -4784,7 +4784,7 @@ scfnns() {
 scfnnl() {
   export DISPLAY=':1'
   unset GALLIUM_DRIVER
-  scrcpy --video-codec=h265 --fullscreen --no-audio --new-display --start-app app.lawnchair "$@"
+  scrcpy --video-codec=h265 --fullscreen --no-audio --new-display --start-app $(cmd shortcut get-default-launcher | head -n1 | cut -d'{' -f 2 | cut -d'}' -f 1) "$@"
 }
 
 scfnan() {
@@ -4802,7 +4802,7 @@ scfnas() {
 scfnal() {
   export DISPLAY=':1'
   unset GALLIUM_DRIVER
-  scrcpy --video-codec=h265 --fullscreen --new-display --start-app app.lawnchair "$@"
+  scrcpy --video-codec=h265 --fullscreen --new-display --start-app $(cmd shortcut get-default-launcher | head -n1 | cut -d'{' -f 2 | cut -d'}' -f 1) "$@"
 }
 
 scfann() {
@@ -4823,7 +4823,7 @@ scfanl() {
   export DISPLAY=':1'
   adb connect localhost:5555
   unset GALLIUM_DRIVER
-  scrcpy -s localhost:5555 --video-codec=h265 --fullscreen --no-audio --new-display --start-app app.lawnchair "$@"
+  scrcpy -s localhost:5555 --video-codec=h265 --fullscreen --no-audio --new-display --start-app $(cmd shortcut get-default-launcher | head -n1 | cut -d'{' -f 2 | cut -d'}' -f 1) "$@"
 }
 
 scfaan() {
@@ -4844,5 +4844,5 @@ scfaal() {
   export DISPLAY=':1'
   adb connect localhost:5555
   unset GALLIUM_DRIVER
-  scrcpy -s localhost:5555 --video-codec=h265 --fullscreen --new-display --start-app app.lawnchair "$@"
+  scrcpy -s localhost:5555 --video-codec=h265 --fullscreen --new-display --start-app $(cmd shortcut get-default-launcher | head -n1 | cut -d'{' -f 2 | cut -d'}' -f 1) "$@"
 }
