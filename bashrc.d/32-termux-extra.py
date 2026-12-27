@@ -394,12 +394,17 @@ cpiaAgB() {
             " --start-app \"$(adb shell cmd shortcut get-default-launcher | head -n1 | cut -d'{' -f 2 | cut -d'}' -f 1)\"",
         ],
     ]
+    Hm = " --start-app \"$(adb -s localhost:5555 shell cmd shortcut get-default-launcher | head -n1 | cut -d'{' -f 2 | cut -d'}' -f 1)\""
 
     for eg in lr(eG):
         for a in lr(A):
             for c in lr(C):
                 for e in lr(E):
                     for g in lr(G[eg]):
+                        if c == 1:
+                            Hc = Hm
+                        else:
+                            Hc = H[eg][g]
                         file.write(
                             "sc"
                             + A[a]
@@ -414,7 +419,7 @@ cpiaAgB() {
                             + " --video-codec=h265 --fullscreen"
                             + F[e]
                             + eG[eg]
-                            + H[eg][g]
+                            + Hc
                             + ' "$@"\n}\n\n'
                         )
 
