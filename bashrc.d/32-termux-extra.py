@@ -391,10 +391,10 @@ cpiaAgB() {
         [
             "",
             " --start-app",
-            " --start-app \"$(adb shell cmd shortcut get-default-launcher | head -n1 | cut -d'{' -f 2 | cut -d'}' -f 1)\"",
+            " --start-app \"$(adb shell cmd shortcut get-default-launcher | head -n1 | cut -d'{' -f 2 | cut -d'}' -f 1 | cut -d '/' -f 1)\"",
         ],
     ]
-    Hm = " --start-app \"$(adb -s localhost:5555 shell cmd shortcut get-default-launcher | head -n1 | cut -d'{' -f 2 | cut -d'}' -f 1)\""
+    Hm = H[-1][-1].replace("adb shell", "adb -s localhost:5555 shell")
 
     for eg in lr(eG):
         for a in lr(A):

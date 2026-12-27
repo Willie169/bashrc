@@ -4460,13 +4460,13 @@ scnna() {
 scnan() {
   adb connect localhost:5555
   unset GALLIUM_DRIVER
-  scrcpy -s localhost:5555 --video-codec=h265 --fullscreen --no-audio --start-app "$(adb -s localhost:5555 shell cmd shortcut get-default-launcher | head -n1 | cut -d'{' -f 2 | cut -d'}' -f 1)" "$@"
+  scrcpy -s localhost:5555 --video-codec=h265 --fullscreen --no-audio --start-app "$(adb -s localhost:5555 shell cmd shortcut get-default-launcher | head -n1 | cut -d'{' -f 2 | cut -d'}' -f 1 | cut -d '/' -f 1)" "$@"
 }
 
 scnaa() {
   adb connect localhost:5555
   unset GALLIUM_DRIVER
-  scrcpy -s localhost:5555 --video-codec=h265 --fullscreen --start-app "$(adb -s localhost:5555 shell cmd shortcut get-default-launcher | head -n1 | cut -d'{' -f 2 | cut -d'}' -f 1)" "$@"
+  scrcpy -s localhost:5555 --video-codec=h265 --fullscreen --start-app "$(adb -s localhost:5555 shell cmd shortcut get-default-launcher | head -n1 | cut -d'{' -f 2 | cut -d'}' -f 1 | cut -d '/' -f 1)" "$@"
 }
 
 scdnn() {
@@ -4485,14 +4485,14 @@ scdan() {
   export DISPLAY="$1"
   adb connect localhost:5555
   unset GALLIUM_DRIVER
-  scrcpy -s localhost:5555 --video-codec=h265 --fullscreen --no-audio --start-app "$(adb -s localhost:5555 shell cmd shortcut get-default-launcher | head -n1 | cut -d'{' -f 2 | cut -d'}' -f 1)" "$@"
+  scrcpy -s localhost:5555 --video-codec=h265 --fullscreen --no-audio --start-app "$(adb -s localhost:5555 shell cmd shortcut get-default-launcher | head -n1 | cut -d'{' -f 2 | cut -d'}' -f 1 | cut -d '/' -f 1)" "$@"
 }
 
 scdaa() {
   export DISPLAY="$1"
   adb connect localhost:5555
   unset GALLIUM_DRIVER
-  scrcpy -s localhost:5555 --video-codec=h265 --fullscreen --start-app "$(adb -s localhost:5555 shell cmd shortcut get-default-launcher | head -n1 | cut -d'{' -f 2 | cut -d'}' -f 1)" "$@"
+  scrcpy -s localhost:5555 --video-codec=h265 --fullscreen --start-app "$(adb -s localhost:5555 shell cmd shortcut get-default-launcher | head -n1 | cut -d'{' -f 2 | cut -d'}' -f 1 | cut -d '/' -f 1)" "$@"
 }
 
 scznn() {
@@ -4511,14 +4511,14 @@ sczan() {
   export DISPLAY=':0'
   adb connect localhost:5555
   unset GALLIUM_DRIVER
-  scrcpy -s localhost:5555 --video-codec=h265 --fullscreen --no-audio --start-app "$(adb -s localhost:5555 shell cmd shortcut get-default-launcher | head -n1 | cut -d'{' -f 2 | cut -d'}' -f 1)" "$@"
+  scrcpy -s localhost:5555 --video-codec=h265 --fullscreen --no-audio --start-app "$(adb -s localhost:5555 shell cmd shortcut get-default-launcher | head -n1 | cut -d'{' -f 2 | cut -d'}' -f 1 | cut -d '/' -f 1)" "$@"
 }
 
 sczaa() {
   export DISPLAY=':0'
   adb connect localhost:5555
   unset GALLIUM_DRIVER
-  scrcpy -s localhost:5555 --video-codec=h265 --fullscreen --start-app "$(adb -s localhost:5555 shell cmd shortcut get-default-launcher | head -n1 | cut -d'{' -f 2 | cut -d'}' -f 1)" "$@"
+  scrcpy -s localhost:5555 --video-codec=h265 --fullscreen --start-app "$(adb -s localhost:5555 shell cmd shortcut get-default-launcher | head -n1 | cut -d'{' -f 2 | cut -d'}' -f 1 | cut -d '/' -f 1)" "$@"
 }
 
 scfnn() {
@@ -4537,14 +4537,14 @@ scfan() {
   export DISPLAY=':1'
   adb connect localhost:5555
   unset GALLIUM_DRIVER
-  scrcpy -s localhost:5555 --video-codec=h265 --fullscreen --no-audio --start-app "$(adb -s localhost:5555 shell cmd shortcut get-default-launcher | head -n1 | cut -d'{' -f 2 | cut -d'}' -f 1)" "$@"
+  scrcpy -s localhost:5555 --video-codec=h265 --fullscreen --no-audio --start-app "$(adb -s localhost:5555 shell cmd shortcut get-default-launcher | head -n1 | cut -d'{' -f 2 | cut -d'}' -f 1 | cut -d '/' -f 1)" "$@"
 }
 
 scfaa() {
   export DISPLAY=':1'
   adb connect localhost:5555
   unset GALLIUM_DRIVER
-  scrcpy -s localhost:5555 --video-codec=h265 --fullscreen --start-app "$(adb -s localhost:5555 shell cmd shortcut get-default-launcher | head -n1 | cut -d'{' -f 2 | cut -d'}' -f 1)" "$@"
+  scrcpy -s localhost:5555 --video-codec=h265 --fullscreen --start-app "$(adb -s localhost:5555 shell cmd shortcut get-default-launcher | head -n1 | cut -d'{' -f 2 | cut -d'}' -f 1 | cut -d '/' -f 1)" "$@"
 }
 
 scnnnn() {
@@ -4559,7 +4559,7 @@ scnnns() {
 
 scnnnl() {
   unset GALLIUM_DRIVER
-  scrcpy --video-codec=h265 --fullscreen --no-audio --new-display --start-app "$(adb shell cmd shortcut get-default-launcher | head -n1 | cut -d'{' -f 2 | cut -d'}' -f 1)" "$@"
+  scrcpy --video-codec=h265 --fullscreen --no-audio --new-display --start-app "$(adb shell cmd shortcut get-default-launcher | head -n1 | cut -d'{' -f 2 | cut -d'}' -f 1 | cut -d '/' -f 1)" "$@"
 }
 
 scnnan() {
@@ -4574,43 +4574,43 @@ scnnas() {
 
 scnnal() {
   unset GALLIUM_DRIVER
-  scrcpy --video-codec=h265 --fullscreen --new-display --start-app "$(adb shell cmd shortcut get-default-launcher | head -n1 | cut -d'{' -f 2 | cut -d'}' -f 1)" "$@"
+  scrcpy --video-codec=h265 --fullscreen --new-display --start-app "$(adb shell cmd shortcut get-default-launcher | head -n1 | cut -d'{' -f 2 | cut -d'}' -f 1 | cut -d '/' -f 1)" "$@"
 }
 
 scnann() {
   adb connect localhost:5555
   unset GALLIUM_DRIVER
-  scrcpy -s localhost:5555 --video-codec=h265 --fullscreen --no-audio --new-display --start-app "$(adb -s localhost:5555 shell cmd shortcut get-default-launcher | head -n1 | cut -d'{' -f 2 | cut -d'}' -f 1)" "$@"
+  scrcpy -s localhost:5555 --video-codec=h265 --fullscreen --no-audio --new-display --start-app "$(adb -s localhost:5555 shell cmd shortcut get-default-launcher | head -n1 | cut -d'{' -f 2 | cut -d'}' -f 1 | cut -d '/' -f 1)" "$@"
 }
 
 scnans() {
   adb connect localhost:5555
   unset GALLIUM_DRIVER
-  scrcpy -s localhost:5555 --video-codec=h265 --fullscreen --no-audio --new-display --start-app "$(adb -s localhost:5555 shell cmd shortcut get-default-launcher | head -n1 | cut -d'{' -f 2 | cut -d'}' -f 1)" "$@"
+  scrcpy -s localhost:5555 --video-codec=h265 --fullscreen --no-audio --new-display --start-app "$(adb -s localhost:5555 shell cmd shortcut get-default-launcher | head -n1 | cut -d'{' -f 2 | cut -d'}' -f 1 | cut -d '/' -f 1)" "$@"
 }
 
 scnanl() {
   adb connect localhost:5555
   unset GALLIUM_DRIVER
-  scrcpy -s localhost:5555 --video-codec=h265 --fullscreen --no-audio --new-display --start-app "$(adb -s localhost:5555 shell cmd shortcut get-default-launcher | head -n1 | cut -d'{' -f 2 | cut -d'}' -f 1)" "$@"
+  scrcpy -s localhost:5555 --video-codec=h265 --fullscreen --no-audio --new-display --start-app "$(adb -s localhost:5555 shell cmd shortcut get-default-launcher | head -n1 | cut -d'{' -f 2 | cut -d'}' -f 1 | cut -d '/' -f 1)" "$@"
 }
 
 scnaan() {
   adb connect localhost:5555
   unset GALLIUM_DRIVER
-  scrcpy -s localhost:5555 --video-codec=h265 --fullscreen --new-display --start-app "$(adb -s localhost:5555 shell cmd shortcut get-default-launcher | head -n1 | cut -d'{' -f 2 | cut -d'}' -f 1)" "$@"
+  scrcpy -s localhost:5555 --video-codec=h265 --fullscreen --new-display --start-app "$(adb -s localhost:5555 shell cmd shortcut get-default-launcher | head -n1 | cut -d'{' -f 2 | cut -d'}' -f 1 | cut -d '/' -f 1)" "$@"
 }
 
 scnaas() {
   adb connect localhost:5555
   unset GALLIUM_DRIVER
-  scrcpy -s localhost:5555 --video-codec=h265 --fullscreen --new-display --start-app "$(adb -s localhost:5555 shell cmd shortcut get-default-launcher | head -n1 | cut -d'{' -f 2 | cut -d'}' -f 1)" "$@"
+  scrcpy -s localhost:5555 --video-codec=h265 --fullscreen --new-display --start-app "$(adb -s localhost:5555 shell cmd shortcut get-default-launcher | head -n1 | cut -d'{' -f 2 | cut -d'}' -f 1 | cut -d '/' -f 1)" "$@"
 }
 
 scnaal() {
   adb connect localhost:5555
   unset GALLIUM_DRIVER
-  scrcpy -s localhost:5555 --video-codec=h265 --fullscreen --new-display --start-app "$(adb -s localhost:5555 shell cmd shortcut get-default-launcher | head -n1 | cut -d'{' -f 2 | cut -d'}' -f 1)" "$@"
+  scrcpy -s localhost:5555 --video-codec=h265 --fullscreen --new-display --start-app "$(adb -s localhost:5555 shell cmd shortcut get-default-launcher | head -n1 | cut -d'{' -f 2 | cut -d'}' -f 1 | cut -d '/' -f 1)" "$@"
 }
 
 scdnnn() {
@@ -4628,7 +4628,7 @@ scdnns() {
 scdnnl() {
   export DISPLAY="$1"
   unset GALLIUM_DRIVER
-  scrcpy --video-codec=h265 --fullscreen --no-audio --new-display --start-app "$(adb shell cmd shortcut get-default-launcher | head -n1 | cut -d'{' -f 2 | cut -d'}' -f 1)" "$@"
+  scrcpy --video-codec=h265 --fullscreen --no-audio --new-display --start-app "$(adb shell cmd shortcut get-default-launcher | head -n1 | cut -d'{' -f 2 | cut -d'}' -f 1 | cut -d '/' -f 1)" "$@"
 }
 
 scdnan() {
@@ -4646,49 +4646,49 @@ scdnas() {
 scdnal() {
   export DISPLAY="$1"
   unset GALLIUM_DRIVER
-  scrcpy --video-codec=h265 --fullscreen --new-display --start-app "$(adb shell cmd shortcut get-default-launcher | head -n1 | cut -d'{' -f 2 | cut -d'}' -f 1)" "$@"
+  scrcpy --video-codec=h265 --fullscreen --new-display --start-app "$(adb shell cmd shortcut get-default-launcher | head -n1 | cut -d'{' -f 2 | cut -d'}' -f 1 | cut -d '/' -f 1)" "$@"
 }
 
 scdann() {
   export DISPLAY="$1"
   adb connect localhost:5555
   unset GALLIUM_DRIVER
-  scrcpy -s localhost:5555 --video-codec=h265 --fullscreen --no-audio --new-display --start-app "$(adb -s localhost:5555 shell cmd shortcut get-default-launcher | head -n1 | cut -d'{' -f 2 | cut -d'}' -f 1)" "$@"
+  scrcpy -s localhost:5555 --video-codec=h265 --fullscreen --no-audio --new-display --start-app "$(adb -s localhost:5555 shell cmd shortcut get-default-launcher | head -n1 | cut -d'{' -f 2 | cut -d'}' -f 1 | cut -d '/' -f 1)" "$@"
 }
 
 scdans() {
   export DISPLAY="$1"
   adb connect localhost:5555
   unset GALLIUM_DRIVER
-  scrcpy -s localhost:5555 --video-codec=h265 --fullscreen --no-audio --new-display --start-app "$(adb -s localhost:5555 shell cmd shortcut get-default-launcher | head -n1 | cut -d'{' -f 2 | cut -d'}' -f 1)" "$@"
+  scrcpy -s localhost:5555 --video-codec=h265 --fullscreen --no-audio --new-display --start-app "$(adb -s localhost:5555 shell cmd shortcut get-default-launcher | head -n1 | cut -d'{' -f 2 | cut -d'}' -f 1 | cut -d '/' -f 1)" "$@"
 }
 
 scdanl() {
   export DISPLAY="$1"
   adb connect localhost:5555
   unset GALLIUM_DRIVER
-  scrcpy -s localhost:5555 --video-codec=h265 --fullscreen --no-audio --new-display --start-app "$(adb -s localhost:5555 shell cmd shortcut get-default-launcher | head -n1 | cut -d'{' -f 2 | cut -d'}' -f 1)" "$@"
+  scrcpy -s localhost:5555 --video-codec=h265 --fullscreen --no-audio --new-display --start-app "$(adb -s localhost:5555 shell cmd shortcut get-default-launcher | head -n1 | cut -d'{' -f 2 | cut -d'}' -f 1 | cut -d '/' -f 1)" "$@"
 }
 
 scdaan() {
   export DISPLAY="$1"
   adb connect localhost:5555
   unset GALLIUM_DRIVER
-  scrcpy -s localhost:5555 --video-codec=h265 --fullscreen --new-display --start-app "$(adb -s localhost:5555 shell cmd shortcut get-default-launcher | head -n1 | cut -d'{' -f 2 | cut -d'}' -f 1)" "$@"
+  scrcpy -s localhost:5555 --video-codec=h265 --fullscreen --new-display --start-app "$(adb -s localhost:5555 shell cmd shortcut get-default-launcher | head -n1 | cut -d'{' -f 2 | cut -d'}' -f 1 | cut -d '/' -f 1)" "$@"
 }
 
 scdaas() {
   export DISPLAY="$1"
   adb connect localhost:5555
   unset GALLIUM_DRIVER
-  scrcpy -s localhost:5555 --video-codec=h265 --fullscreen --new-display --start-app "$(adb -s localhost:5555 shell cmd shortcut get-default-launcher | head -n1 | cut -d'{' -f 2 | cut -d'}' -f 1)" "$@"
+  scrcpy -s localhost:5555 --video-codec=h265 --fullscreen --new-display --start-app "$(adb -s localhost:5555 shell cmd shortcut get-default-launcher | head -n1 | cut -d'{' -f 2 | cut -d'}' -f 1 | cut -d '/' -f 1)" "$@"
 }
 
 scdaal() {
   export DISPLAY="$1"
   adb connect localhost:5555
   unset GALLIUM_DRIVER
-  scrcpy -s localhost:5555 --video-codec=h265 --fullscreen --new-display --start-app "$(adb -s localhost:5555 shell cmd shortcut get-default-launcher | head -n1 | cut -d'{' -f 2 | cut -d'}' -f 1)" "$@"
+  scrcpy -s localhost:5555 --video-codec=h265 --fullscreen --new-display --start-app "$(adb -s localhost:5555 shell cmd shortcut get-default-launcher | head -n1 | cut -d'{' -f 2 | cut -d'}' -f 1 | cut -d '/' -f 1)" "$@"
 }
 
 scznnn() {
@@ -4706,7 +4706,7 @@ scznns() {
 scznnl() {
   export DISPLAY=':0'
   unset GALLIUM_DRIVER
-  scrcpy --video-codec=h265 --fullscreen --no-audio --new-display --start-app "$(adb shell cmd shortcut get-default-launcher | head -n1 | cut -d'{' -f 2 | cut -d'}' -f 1)" "$@"
+  scrcpy --video-codec=h265 --fullscreen --no-audio --new-display --start-app "$(adb shell cmd shortcut get-default-launcher | head -n1 | cut -d'{' -f 2 | cut -d'}' -f 1 | cut -d '/' -f 1)" "$@"
 }
 
 scznan() {
@@ -4724,49 +4724,49 @@ scznas() {
 scznal() {
   export DISPLAY=':0'
   unset GALLIUM_DRIVER
-  scrcpy --video-codec=h265 --fullscreen --new-display --start-app "$(adb shell cmd shortcut get-default-launcher | head -n1 | cut -d'{' -f 2 | cut -d'}' -f 1)" "$@"
+  scrcpy --video-codec=h265 --fullscreen --new-display --start-app "$(adb shell cmd shortcut get-default-launcher | head -n1 | cut -d'{' -f 2 | cut -d'}' -f 1 | cut -d '/' -f 1)" "$@"
 }
 
 sczann() {
   export DISPLAY=':0'
   adb connect localhost:5555
   unset GALLIUM_DRIVER
-  scrcpy -s localhost:5555 --video-codec=h265 --fullscreen --no-audio --new-display --start-app "$(adb -s localhost:5555 shell cmd shortcut get-default-launcher | head -n1 | cut -d'{' -f 2 | cut -d'}' -f 1)" "$@"
+  scrcpy -s localhost:5555 --video-codec=h265 --fullscreen --no-audio --new-display --start-app "$(adb -s localhost:5555 shell cmd shortcut get-default-launcher | head -n1 | cut -d'{' -f 2 | cut -d'}' -f 1 | cut -d '/' -f 1)" "$@"
 }
 
 sczans() {
   export DISPLAY=':0'
   adb connect localhost:5555
   unset GALLIUM_DRIVER
-  scrcpy -s localhost:5555 --video-codec=h265 --fullscreen --no-audio --new-display --start-app "$(adb -s localhost:5555 shell cmd shortcut get-default-launcher | head -n1 | cut -d'{' -f 2 | cut -d'}' -f 1)" "$@"
+  scrcpy -s localhost:5555 --video-codec=h265 --fullscreen --no-audio --new-display --start-app "$(adb -s localhost:5555 shell cmd shortcut get-default-launcher | head -n1 | cut -d'{' -f 2 | cut -d'}' -f 1 | cut -d '/' -f 1)" "$@"
 }
 
 sczanl() {
   export DISPLAY=':0'
   adb connect localhost:5555
   unset GALLIUM_DRIVER
-  scrcpy -s localhost:5555 --video-codec=h265 --fullscreen --no-audio --new-display --start-app "$(adb -s localhost:5555 shell cmd shortcut get-default-launcher | head -n1 | cut -d'{' -f 2 | cut -d'}' -f 1)" "$@"
+  scrcpy -s localhost:5555 --video-codec=h265 --fullscreen --no-audio --new-display --start-app "$(adb -s localhost:5555 shell cmd shortcut get-default-launcher | head -n1 | cut -d'{' -f 2 | cut -d'}' -f 1 | cut -d '/' -f 1)" "$@"
 }
 
 sczaan() {
   export DISPLAY=':0'
   adb connect localhost:5555
   unset GALLIUM_DRIVER
-  scrcpy -s localhost:5555 --video-codec=h265 --fullscreen --new-display --start-app "$(adb -s localhost:5555 shell cmd shortcut get-default-launcher | head -n1 | cut -d'{' -f 2 | cut -d'}' -f 1)" "$@"
+  scrcpy -s localhost:5555 --video-codec=h265 --fullscreen --new-display --start-app "$(adb -s localhost:5555 shell cmd shortcut get-default-launcher | head -n1 | cut -d'{' -f 2 | cut -d'}' -f 1 | cut -d '/' -f 1)" "$@"
 }
 
 sczaas() {
   export DISPLAY=':0'
   adb connect localhost:5555
   unset GALLIUM_DRIVER
-  scrcpy -s localhost:5555 --video-codec=h265 --fullscreen --new-display --start-app "$(adb -s localhost:5555 shell cmd shortcut get-default-launcher | head -n1 | cut -d'{' -f 2 | cut -d'}' -f 1)" "$@"
+  scrcpy -s localhost:5555 --video-codec=h265 --fullscreen --new-display --start-app "$(adb -s localhost:5555 shell cmd shortcut get-default-launcher | head -n1 | cut -d'{' -f 2 | cut -d'}' -f 1 | cut -d '/' -f 1)" "$@"
 }
 
 sczaal() {
   export DISPLAY=':0'
   adb connect localhost:5555
   unset GALLIUM_DRIVER
-  scrcpy -s localhost:5555 --video-codec=h265 --fullscreen --new-display --start-app "$(adb -s localhost:5555 shell cmd shortcut get-default-launcher | head -n1 | cut -d'{' -f 2 | cut -d'}' -f 1)" "$@"
+  scrcpy -s localhost:5555 --video-codec=h265 --fullscreen --new-display --start-app "$(adb -s localhost:5555 shell cmd shortcut get-default-launcher | head -n1 | cut -d'{' -f 2 | cut -d'}' -f 1 | cut -d '/' -f 1)" "$@"
 }
 
 scfnnn() {
@@ -4784,7 +4784,7 @@ scfnns() {
 scfnnl() {
   export DISPLAY=':1'
   unset GALLIUM_DRIVER
-  scrcpy --video-codec=h265 --fullscreen --no-audio --new-display --start-app "$(adb shell cmd shortcut get-default-launcher | head -n1 | cut -d'{' -f 2 | cut -d'}' -f 1)" "$@"
+  scrcpy --video-codec=h265 --fullscreen --no-audio --new-display --start-app "$(adb shell cmd shortcut get-default-launcher | head -n1 | cut -d'{' -f 2 | cut -d'}' -f 1 | cut -d '/' -f 1)" "$@"
 }
 
 scfnan() {
@@ -4802,47 +4802,47 @@ scfnas() {
 scfnal() {
   export DISPLAY=':1'
   unset GALLIUM_DRIVER
-  scrcpy --video-codec=h265 --fullscreen --new-display --start-app "$(adb shell cmd shortcut get-default-launcher | head -n1 | cut -d'{' -f 2 | cut -d'}' -f 1)" "$@"
+  scrcpy --video-codec=h265 --fullscreen --new-display --start-app "$(adb shell cmd shortcut get-default-launcher | head -n1 | cut -d'{' -f 2 | cut -d'}' -f 1 | cut -d '/' -f 1)" "$@"
 }
 
 scfann() {
   export DISPLAY=':1'
   adb connect localhost:5555
   unset GALLIUM_DRIVER
-  scrcpy -s localhost:5555 --video-codec=h265 --fullscreen --no-audio --new-display --start-app "$(adb -s localhost:5555 shell cmd shortcut get-default-launcher | head -n1 | cut -d'{' -f 2 | cut -d'}' -f 1)" "$@"
+  scrcpy -s localhost:5555 --video-codec=h265 --fullscreen --no-audio --new-display --start-app "$(adb -s localhost:5555 shell cmd shortcut get-default-launcher | head -n1 | cut -d'{' -f 2 | cut -d'}' -f 1 | cut -d '/' -f 1)" "$@"
 }
 
 scfans() {
   export DISPLAY=':1'
   adb connect localhost:5555
   unset GALLIUM_DRIVER
-  scrcpy -s localhost:5555 --video-codec=h265 --fullscreen --no-audio --new-display --start-app "$(adb -s localhost:5555 shell cmd shortcut get-default-launcher | head -n1 | cut -d'{' -f 2 | cut -d'}' -f 1)" "$@"
+  scrcpy -s localhost:5555 --video-codec=h265 --fullscreen --no-audio --new-display --start-app "$(adb -s localhost:5555 shell cmd shortcut get-default-launcher | head -n1 | cut -d'{' -f 2 | cut -d'}' -f 1 | cut -d '/' -f 1)" "$@"
 }
 
 scfanl() {
   export DISPLAY=':1'
   adb connect localhost:5555
   unset GALLIUM_DRIVER
-  scrcpy -s localhost:5555 --video-codec=h265 --fullscreen --no-audio --new-display --start-app "$(adb -s localhost:5555 shell cmd shortcut get-default-launcher | head -n1 | cut -d'{' -f 2 | cut -d'}' -f 1)" "$@"
+  scrcpy -s localhost:5555 --video-codec=h265 --fullscreen --no-audio --new-display --start-app "$(adb -s localhost:5555 shell cmd shortcut get-default-launcher | head -n1 | cut -d'{' -f 2 | cut -d'}' -f 1 | cut -d '/' -f 1)" "$@"
 }
 
 scfaan() {
   export DISPLAY=':1'
   adb connect localhost:5555
   unset GALLIUM_DRIVER
-  scrcpy -s localhost:5555 --video-codec=h265 --fullscreen --new-display --start-app "$(adb -s localhost:5555 shell cmd shortcut get-default-launcher | head -n1 | cut -d'{' -f 2 | cut -d'}' -f 1)" "$@"
+  scrcpy -s localhost:5555 --video-codec=h265 --fullscreen --new-display --start-app "$(adb -s localhost:5555 shell cmd shortcut get-default-launcher | head -n1 | cut -d'{' -f 2 | cut -d'}' -f 1 | cut -d '/' -f 1)" "$@"
 }
 
 scfaas() {
   export DISPLAY=':1'
   adb connect localhost:5555
   unset GALLIUM_DRIVER
-  scrcpy -s localhost:5555 --video-codec=h265 --fullscreen --new-display --start-app "$(adb -s localhost:5555 shell cmd shortcut get-default-launcher | head -n1 | cut -d'{' -f 2 | cut -d'}' -f 1)" "$@"
+  scrcpy -s localhost:5555 --video-codec=h265 --fullscreen --new-display --start-app "$(adb -s localhost:5555 shell cmd shortcut get-default-launcher | head -n1 | cut -d'{' -f 2 | cut -d'}' -f 1 | cut -d '/' -f 1)" "$@"
 }
 
 scfaal() {
   export DISPLAY=':1'
   adb connect localhost:5555
   unset GALLIUM_DRIVER
-  scrcpy -s localhost:5555 --video-codec=h265 --fullscreen --new-display --start-app "$(adb -s localhost:5555 shell cmd shortcut get-default-launcher | head -n1 | cut -d'{' -f 2 | cut -d'}' -f 1)" "$@"
+  scrcpy -s localhost:5555 --video-codec=h265 --fullscreen --new-display --start-app "$(adb -s localhost:5555 shell cmd shortcut get-default-launcher | head -n1 | cut -d'{' -f 2 | cut -d'}' -f 1 | cut -d '/' -f 1)" "$@"
 }
