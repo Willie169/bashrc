@@ -640,6 +640,11 @@ cgwf() {
   fi
 }
 
+mcgwf() {
+  mgwf
+  cgwf
+}
+
 ngwf() {
   # shellcheck disable=2086
   if [ -n "$GRR" ]; then
