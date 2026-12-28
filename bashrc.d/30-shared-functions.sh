@@ -4013,6 +4013,4 @@ sofcat() {
   soffice --cat "$@"
 }
 
-et() {
-  exit
-}
+alias et='exit'
