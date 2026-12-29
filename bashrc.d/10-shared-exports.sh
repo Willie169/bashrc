@@ -15,8 +15,6 @@ if [[ "$HOME" == '/data/data/com.termux/files/home' ]] || [[ "${PREFIX:-}" == '/
   export SCR="/storage/emulated/0/Scripts"
   export JAVA_HOME="$USR_DIR/lib/jvm/java-21-openjdk"
   export ANDROID_HOME="$HOME/Android/Sdk"
-  export ANDROID_NDK_HOME="$HOME/Android/Sdk/ndk/android-ndk-r29"
-  export ANDROID_NDK_TOOLCHAINS="$ANDROID_NDK_HOME/toolchains/llvm/prebuilt/linux-aarch64"
 else
   export IS_TERMUX=0
   export TMPDIR="/tmp"
