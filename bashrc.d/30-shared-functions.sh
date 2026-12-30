@@ -3665,28 +3665,19 @@ csp() {
 }
 
 rand_int() {
-  local range a b size limit bytes hex n
+  local a b size limit bytes hex n
   local count=1
   local -a result
-  while [ $# -gt 0 ]; do
-    case "$1" in
-      -i)
-        range=$2
-        [[ $range =~ ^(-?[0-9]+)-(-?[0-9]+)$ ]] || return 2
-        a=${BASH_REMATCH[1]}
-        b=${BASH_REMATCH[2]}
-        shift 2
-        ;;
-      -n)
-        count=$2
-        [[ $count =~ ^[0-9]+$ ]] || return 2
-        shift 2
-        ;;
-      *)
-        return 2
-        ;;
-    esac
-  done
+  if [ $# -lt 2 ]; then
+    return 2
+  elif [ $# -eq 3 ]; then
+    count=$3
+  fi
+  [[ $1 =~ ^-?[0-9]+$ ]] || return 2
+  [[ $2 =~ ^-?[0-9]+$ ]] || return 2
+  [[ $count =~ ^[0-9]+$ ]] || return 2
+  a=$1
+  b=$2
   ((a <= b && count >= 0)) || return 2
   size=$((b - a + 1))
   bytes=1
@@ -3715,7 +3706,7 @@ dicepass() {
   local passphrase=''
   while true; do
     local word
-    word="$(awk -v k="$(rand_int -i 1-6 -n 5 | tr -d '\n')" '$1 == k { print $2; exit }' "$file")"
+    word="$(awk -v k="$(rand_int 1 6 5 | tr -d '\n')" '$1 == k { print $2; exit }' "$file")"
     ((${#passphrase} + ${#word} + ${#sep} > n)) && break
     [[ -n "$passphrase" ]] && passphrase+="$sep" || true
     passphrase+="$word"
