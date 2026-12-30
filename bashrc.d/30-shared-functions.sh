@@ -3665,7 +3665,8 @@ csp() {
 }
 
 rand_int() {
-  local range count a b size limit bytes hex n
+  local range a b size limit bytes hex n
+  local count=1
   local -a result
   while [ $# -gt 0 ]; do
     case "$1" in
