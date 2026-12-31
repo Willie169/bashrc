@@ -1,5 +1,5 @@
 SocksPort 127.0.0.1:9050
 SocksPort [::1]:9050
-DataDirectory $HOME/.tor.d/us/tor
+RunAsDaemon 1
 ExitNodes {us}
 StrictNodes 1
