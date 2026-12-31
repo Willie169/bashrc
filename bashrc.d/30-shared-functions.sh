@@ -4005,4 +4005,8 @@ sofcat() {
   soffice --cat "$@"
 }
 
+clear_exif() {
+  exiftool -all:all= -overwrite_original "$@"
+}
+
 alias et='exit'
