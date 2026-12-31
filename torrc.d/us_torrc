@@ -1,0 +1,6 @@
+SocksPort 127.0.0.1:19052
+SocksPort [::1]:19052
+RunAsDaemon 1
+DataDirectory $HOME/.tor.d/us/tor
+ExitNodes {us}
+StrictNodes 1

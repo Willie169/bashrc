@@ -1,0 +1,6 @@
+SocksPort 127.0.0.1:19051
+SocksPort [::1]:19051
+RunAsDaemon 1
+DataDirectory $HOME/.tor.d/eu/tor
+ExitNodes {at},{be},{bg},{hr},{cy},{cz},{dk},{ee},{fi},{fr},{de},{gr},{hu},{ie},{it},{lv},{lt},{lu},{mt},{nl},{pl},{pt},{ro},{sk},{sl},{es},{se}
+StrictNodes 1
