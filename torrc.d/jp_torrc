@@ -1,6 +1,5 @@
 SocksPort 127.0.0.1:19050
 SocksPort [::1]:19050
-RunAsDaemon 1
 DataDirectory $HOME/.tor.d/jp/tor
 ExitNodes {jp}
 StrictNodes 1
