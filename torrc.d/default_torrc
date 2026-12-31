@@ -1,3 +1,3 @@
-SocksPort 127.0.0.1:9050
-SocksPort [::1]:9050
+SocksPort 127.0.0.1:9051
+SocksPort [::1]:9051
 DataDirectory $HOME/.tor.d/default/tor
