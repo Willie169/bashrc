@@ -4009,4 +4009,24 @@ clear_exif() {
   exiftool -all:all= -overwrite_original "$@"
 }
 
+default_tor() {
+  tor -f "$HOME"/.bashrc.d/torrc.d/default_torrc
+}
+
+jp_tor() {
+  tor -f "$HOME"/.bashrc.d/torrc.d/jp_torrc
+}
+
+us_tor() {
+  tor -f "$HOME"/.bashrc.d/torrc.d/us_torrc
+}
+
+eu_tor() {
+  tor -f "$HOME"/.bashrc.d/torrc.d/eu_torrc
+}
+
+tw_tor() {
+  tor -f "$HOME"/.bashrc.d/torrc.d/tw_torrc
+}
+
 alias et='exit'
