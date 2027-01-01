@@ -336,3 +336,7 @@ eu_tor() {
 tw_tor() {
   tor -f "$HOME"/.bashrc.d/torrc.d/tw_torrc --GeoIPFile /data/data/com.termux/files/usr/share/tor/geoip --GeoIPv6File /data/data/com.termux/files/usr/share/tor/geoip6
 }
+
+rclone_sync_phone() {
+  rclone sync --dry-run phone:"$1" phone_backup:"$1"
+}
