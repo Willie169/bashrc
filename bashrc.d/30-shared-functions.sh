@@ -4009,4 +4009,8 @@ clear_exif() {
   exiftool -all:all= -overwrite_original "$@"
 }
 
+rclone_mount() {
+  rclone mount --vfs-cache-mode full "$@"
+}
+
 alias et='exit'
