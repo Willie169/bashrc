@@ -23,7 +23,7 @@ if command -v yazi >/dev/null 2>&1; then
   }
 fi
 
-source external/rclone_completion
+source ./external/rclone_completion
 
 # case $- in
 #   *i*) ;;
