@@ -1247,7 +1247,7 @@ bz2_single_here() {
   (
     shopt -s nullglob
     for f in *; do
-      compress_single --tar --pad '.tar.bz2' 'bzip2 -9 -c' "$f" "$@" && rm -- "$f"
+      compress_single --tar --pad '.tar.bz2' 'bzip2 -9 -c' "$f" "$@" && rm -rf -- "$f"
     done
   )
 }
@@ -1256,7 +1256,7 @@ gz_single_here() {
   (
     shopt -s nullglob
     for f in *; do
-      compress_single --tar --pad '.tar.gz' 'gzip -9 -c' "$f" "$@" && rm -- "$f"
+      compress_single --tar --pad '.tar.gz' 'gzip -9 -c' "$f" "$@" && rm -rf -- "$f"
     done
   )
 }
@@ -1265,7 +1265,7 @@ xz_single_here() {
   (
     shopt -s nullglob
     for f in *; do
-      compress_single --tar --pad '.tar.xz' 'xz -9 -c' "$f" "$@" && rm -- "$f"
+      compress_single --tar --pad '.tar.xz' 'xz -9 -c' "$f" "$@" && rm -rf -- "$f"
     done
   )
 }
@@ -1274,7 +1274,7 @@ zst_single_here() {
   (
     shopt -s nullglob
     for f in *; do
-      compress_single --tar --pad '.tar.zst' 'zstd --ultra -22 -c' "$f" "$@" && rm -- "$f"
+      compress_single --tar --pad '.tar.zst' 'zstd --ultra -22 -c' "$f" "$@" && rm -rf -- "$f"
     done
   )
 }
@@ -1283,7 +1283,7 @@ tar_single_here() {
   (
     shopt -s nullglob
     for f in *; do
-      compress_single --no-tar --pad '.tar' 'tar -cf -' "$f" "$@" && rm -- "$f"
+      compress_single --no-tar --pad '.tar' 'tar -cf -' "$f" "$@" && rm -rf -- "$f"
     done
   )
 }
@@ -1292,7 +1292,7 @@ zip_single_here() {
   (
     shopt -s nullglob
     for f in *; do
-      compress_single --no-tar --pad '.zip' 'zip -r -9 -' "$f" "$@" && rm -- "$f"
+      compress_single --no-tar --pad '.zip' 'zip -r -9 -' "$f" "$@" && rm -rf -- "$f"
     done
   )
 }
@@ -1301,7 +1301,7 @@ zip_single_here() {
   (
     shopt -s nullglob
     for f in *; do
-      compress_single --no-tar --pad '.7z' '7z a -mx=9 -so' "$f" "$@" && rm -- "$f"
+      compress_single --no-tar --pad '.7z' '7z a -mx=9 -so' "$f" "$@" && rm -rf -- "$f"
     done
   )
 }
@@ -1310,7 +1310,7 @@ zip_single_here() {
   (
     shopt -s nullglob
     for f in *; do
-      compress_single --no-tar --pad '.7z' '7z a -mx=9 -ms=off -so' "$f" "$@" && rm -- "$f"
+      compress_single --no-tar --pad '.7z' '7z a -mx=9 -ms=off -so' "$f" "$@" && rm -rf -- "$f"
     done
   )
 }
@@ -1319,7 +1319,7 @@ bz2_split_here() {
   (
     shopt -s nullglob
     for f in *; do
-      compress_split --tar --pad '.tar.bz2' 'bzip2 -9' "$f" "$@" && rm -- "$f"
+      compress_split --tar --pad '.tar.bz2' 'bzip2 -9' "$f" "$@" && rm -rf -- "$f"
     done
   )
 }
@@ -1328,7 +1328,7 @@ gz_split_here() {
   (
     shopt -s nullglob
     for f in *; do
-      compress_split --tar --pad '.tar.gz' 'gzip -9' "$f" "$@" && rm -- "$f"
+      compress_split --tar --pad '.tar.gz' 'gzip -9' "$f" "$@" && rm -rf -- "$f"
     done
   )
 }
@@ -1337,7 +1337,7 @@ xz_split_here() {
   (
     shopt -s nullglob
     for f in *; do
-      compress_split --tar --pad '.tar.xz' 'xz -9' "$f" "$@" && rm -- "$f"
+      compress_split --tar --pad '.tar.xz' 'xz -9' "$f" "$@" && rm -rf -- "$f"
     done
   )
 }
@@ -1346,7 +1346,7 @@ zst_split_here() {
   (
     shopt -s nullglob
     for f in *; do
-      compress_split --tar --pad '.tar.zst' 'zstd --ultra -22 -c' "$f" "$@" && rm -- "$f"
+      compress_split --tar --pad '.tar.zst' 'zstd --ultra -22 -c' "$f" "$@" && rm -rf -- "$f"
     done
   )
 }
@@ -1355,7 +1355,7 @@ tar_split_here() {
   (
     shopt -s nullglob
     for f in *; do
-      compress_split --no-tar --pad '.tar' 'tar -cf -' "$f" "$@" && rm -- "$f"
+      compress_split --no-tar --pad '.tar' 'tar -cf -' "$f" "$@" && rm -rf -- "$f"
     done
   )
 }
@@ -1364,7 +1364,7 @@ zip_split_here() {
   (
     shopt -s nullglob
     for f in *; do
-      compress_split --no-tar --pad '.zip' 'zip -r -9 -' "$f" "$@" && rm -- "$f"
+      compress_split --no-tar --pad '.zip' 'zip -r -9 -' "$f" "$@" && rm -rf -- "$f"
     done
   )
 }
@@ -1373,7 +1373,7 @@ zip_split_here() {
   (
     shopt -s nullglob
     for f in *; do
-      compress_split --no-tar --pad '.7z' '7z a -mx=9 -so' "$f" "$@" && rm -- "$f"
+      compress_split --no-tar --pad '.7z' '7z a -mx=9 -so' "$f" "$@" && rm -rf -- "$f"
     done
   )
 }
@@ -1382,7 +1382,7 @@ zip_split_here() {
   (
     shopt -s nullglob
     for f in *; do
-      compress_split --no-tar --pad '.7z' '7z a -mx=9 -ms=off -so' "$f" "$@" && rm -- "$f"
+      compress_split --no-tar --pad '.7z' '7z a -mx=9 -ms=off -so' "$f" "$@" && rm -rf -- "$f"
     done
   )
 }
