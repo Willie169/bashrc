@@ -338,17 +338,17 @@ tw_tor() {
 }
 
 rclone_phone() {
-  rclone sync --dry-run phone:"$1" phone_backup:"$1"
+  rclone sync --dry-run phone:"$1" phone_backup:"$1" "${@:2}"
 }
 
 rclone_phone_real() {
-  rclone sync phone:"$1" phone_backup:"$1"
+  rclone sync phone:"$1" phone_backup:"$1" "${@:2}"
 }
 
 rclone_documents() {
-  rclone sync --dry-run phone:Documents/"$1" phone_backup:Documents/"$1"
+  rclone sync --dry-run phone:Documents/"$1" phone_backup:Documents/"$1" "${@:2}"
 }
 
 rclone_documents_real() {
-  rclone sync phone:Documents/"$1" phone_backup:Documents/"$1"
+  rclone sync phone:Documents/"$1" phone_backup:Documents/"$1" "${@:2}"
 }
