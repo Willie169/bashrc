@@ -4013,4 +4013,8 @@ rclone_mount() {
   rclone mount --vfs-cache-mode full "$@"
 }
 
+unmount() {
+  fusermount3 -u "$@"
+}
+
 alias et='exit'
