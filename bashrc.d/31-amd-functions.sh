@@ -292,3 +292,23 @@ i2pp() {
 lpor() {
   lp -o outputorder=reverse "$@"
 }
+
+default_tor() {
+  tor -f "$HOME"/.bashrc.d/torrc.d/default_torrc
+}
+
+jp_tor() {
+  tor -f "$HOME"/.bashrc.d/torrc.d/jp_torrc
+}
+
+us_tor() {
+  tor -f "$HOME"/.bashrc.d/torrc.d/us_torrc
+}
+
+eu_tor() {
+  tor -f "$HOME"/.bashrc.d/torrc.d/eu_torrc
+}
+
+tw_tor() {
+  tor -f "$HOME"/.bashrc.d/torrc.d/tw_torrc
+}

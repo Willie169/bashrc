@@ -316,3 +316,23 @@ xxfce() {
   export DISPLAY="${1:-:0}"
   termux-x11 "${1:-:0}" -xstartup "dbus-launch --exit-with-session xfce4-session"
 }
+
+default_tor() {
+  tor -f "$HOME"/.bashrc.d/torrc.d/default_torrc --GeoIPFile /data/data/com.termux/files/usr/share/tor/geoip --GeoIPv6File /data/data/com.termux/files/usr/share/tor/geoip6
+}
+
+jp_tor() {
+  tor -f "$HOME"/.bashrc.d/torrc.d/jp_torrc --GeoIPFile /data/data/com.termux/files/usr/share/tor/geoip --GeoIPv6File /data/data/com.termux/files/usr/share/tor/geoip6
+}
+
+us_tor() {
+  tor -f "$HOME"/.bashrc.d/torrc.d/us_torrc --GeoIPFile /data/data/com.termux/files/usr/share/tor/geoip --GeoIPv6File /data/data/com.termux/files/usr/share/tor/geoip6
+}
+
+eu_tor() {
+  tor -f "$HOME"/.bashrc.d/torrc.d/eu_torrc --GeoIPFile /data/data/com.termux/files/usr/share/tor/geoip --GeoIPv6File /data/data/com.termux/files/usr/share/tor/geoip6
+}
+
+tw_tor() {
+  tor -f "$HOME"/.bashrc.d/torrc.d/tw_torrc --GeoIPFile /data/data/com.termux/files/usr/share/tor/geoip --GeoIPv6File /data/data/com.termux/files/usr/share/tor/geoip6
+}
