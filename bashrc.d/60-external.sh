@@ -23,7 +23,7 @@ if command -v yazi >/dev/null 2>&1; then
   }
 fi
 
-source ./external/rclone_completion
+source "$HOME"/.bashrc.d/bashrc.d/external/rclone_completion
 
 # case $- in
 #   *i*) ;;
